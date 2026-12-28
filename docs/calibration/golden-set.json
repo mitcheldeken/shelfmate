@@ -1,0 +1,44 @@
+{
+  "purpose": "Books for calibrating the grade. Chosen to span genres and tastes, not one reader's, and none of them is a rubric example. The profiles are invented and only there for contrast. The invented titles check that judges refuse to score what they cannot know.",
+  "profiles": {
+    "esfj": { "mbti": "ESFJ", "enneagram": 2, "wing": 1 },
+    "estp": { "mbti": "ESTP", "enneagram": 8, "wing": 7 },
+    "enfp": { "mbti": "ENFP", "enneagram": 7, "wing": 6 }
+  },
+  "fiction": [
+    ["The Notebook", "Nicholas Sparks"],
+    ["The Seven Husbands of Evelyn Hugo", "Taylor Jenkins Reid"],
+    ["The Girl on the Train", "Paula Hawkins"],
+    ["The Bourne Identity", "Robert Ludlum"],
+    ["The House in the Cerulean Sea", "TJ Klune"],
+    ["Where the Crawdads Sing", "Delia Owens"],
+    ["A Man Called Ove", "Fredrik Backman"],
+    ["The Shining", "Stephen King"],
+    ["Beach Read", "Emily Henry"],
+    ["The Thursday Murder Club", "Richard Osman"],
+    ["All the Light We Cannot See", "Anthony Doerr"],
+    ["The Midnight Library", "Matt Haig"],
+    ["Fourth Wing", "Rebecca Yarros"],
+    ["Ready Player One", "Ernest Cline"],
+    ["Little Fires Everywhere", "Celeste Ng"],
+    ["The Kite Runner", "Khaled Hosseini"],
+    ["Eleanor Oliphant Is Completely Fine", "Gail Honeyman"],
+    ["The Silent Patient", "Alex Michaelides"],
+    ["Klara and the Sun", "Kazuo Ishiguro"],
+    ["The Count of Monte Cristo", "Alexandre Dumas"]
+  ],
+  "nonfiction": [
+    ["Outliers", "Malcolm Gladwell"],
+    ["Becoming", "Michelle Obama"],
+    ["The Body Keeps the Score", "Bessel van der Kolk"],
+    ["Endurance: Shackleton's Incredible Voyage", "Alfred Lansing"],
+    ["Deep Work", "Cal Newport"],
+    ["Killers of the Flower Moon", "David Grann"],
+    ["The Gene: An Intimate History", "Siddhartha Mukherjee"],
+    ["Born to Run", "Christopher McDougall"]
+  ],
+  "invented": [
+    { "title": "The Glass Cartographer", "authors": ["Mirela Voss"], "year": 2019 },
+    { "title": "Tidewater Protocol", "authors": ["Anders Kell"], "year": 2021 }
+  ]
+}

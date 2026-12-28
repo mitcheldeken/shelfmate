@@ -1,0 +1,45 @@
+{
+  "name": "shelf",
+  "description": "A bookshelf for books you want to read, where every fit grade shows its reasons.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sample": "vite --mode sample",
+    "dev:convex": "convex dev",
+    "build": "vite build",
+    "build:sample": "vite build --mode sample",
+    "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json && tsc -p convex",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@auth/core": "^0.41.3",
+    "@convex-dev/auth": "^2.0.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@tanstack/react-router": "^1.170.46",
+    "clsx": "^2.1.1",
+    "convex": "^1.52.0",
+    "convex-helpers": "^0.1.135",
+    "lucide-react": "^1.74.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.169.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jiti": "^2.7.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.0": true
+  }
+}

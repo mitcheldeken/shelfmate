@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "./book.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Phone chrome: portrait phones by width, landscape phones by their short, touch-driven viewport.
+   `roomy` is its exact complement, so chrome can be written mobile-first and upgraded for desk screens. */
+/* Block form on purpose: the one-line form splits on commas and would cut these media-query lists in half. */
+@custom-variant compact {
+  @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+    @slot;
+  }
+}
+@custom-variant roomy {
+  @media (min-width: 768px) and (min-height: 501px), (min-width: 768px) and (pointer: fine), (min-width: 768px) and (pointer: none) {
+    @slot;
+  }
+}
+
+:root {
+  --bg: #f4efe6;
+  --surface: #fffcf7;
+  --surface-2: #f8f2e8;
+  --sunken: #ece5d9;
+  --ink: #22201c;
+  --ink-2: #4a453d;
+  --muted: #6b6458;
+  --line: #e4dbcc;
+  --line-strong: #cfc4b2;
+  --pro: #2f6b45;
+  --pro-bg: #e3eee3;
+  --con: #a2412f;
+  --con-bg: #f6e3dc;
+  --warn: #8a5a12;
+  --warn-bg: #f6e9cf;
+  --tint-mix: 20%;
+  --shadow-card: 0 1px 2px rgb(60 45 25 / 0.05), 0 10px 26px -14px rgb(60 45 25 / 0.22);
+  --shadow-pop: 0 2px 6px rgb(60 45 25 / 0.08), 0 24px 60px -20px rgb(60 45 25 / 0.35);
+  --grid: rgb(34 32 28 / 0.07);
+  /* Room taken by floating phone chrome. --dock-h: the bottom tab dock; --page-end: bottom padding that clears it;
+     --sheet-top: where a side sheet starts (under the sticky top bar on desk screens, near the edge on phones). */
+  --dock-h: 0px;
+  --page-end: 96px;
+  --sheet-top: 76px;
+  color-scheme: light;
+}
+
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --dock-h: calc(60px + max(12px, env(safe-area-inset-bottom)));
+    --page-end: calc(var(--dock-h) + 40px);
+    --sheet-top: max(12px, env(safe-area-inset-top));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191714;
+    --surface: #23201c;
+    --surface-2: #2a2622;
+    --sunken: #141210;
+    --ink: #f1ebe0;
+    --ink-2: #d6cebf;
+    --muted: #a69d8f;
+    --line: #37322c;
+    --line-strong: #4a443c;
+    --pro: #85c79f;
+    --pro-bg: #1f3326;
+    --con: #f0a08c;
+    --con-bg: #3a221c;
+    --warn: #e8c070;
+    --warn-bg: #3a2e17;
+    --tint-mix: 24%;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 30px -16px rgb(0 0 0 / 0.7);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 28px 70px -20px rgb(0 0 0 / 0.8);
+    --grid: rgb(241 235 224 / 0.06);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #191714;
+  --surface: #23201c;
+  --surface-2: #2a2622;
+  --sunken: #141210;
+  --ink: #f1ebe0;
+  --ink-2: #d6cebf;
+  --muted: #a69d8f;
+  --line: #37322c;
+  --line-strong: #4a443c;
+  --pro: #85c79f;
+  --pro-bg: #1f3326;
+  --con: #f0a08c;
+  --con-bg: #3a221c;
+  --warn: #e8c070;
+  --warn-bg: #3a2e17;
+  --tint-mix: 24%;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 30px -16px rgb(0 0 0 / 0.7);
+  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 28px 70px -20px rgb(0 0 0 / 0.8);
+  --grid: rgb(241 235 224 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-pro: var(--pro);
+  --color-pro-bg: var(--pro-bg);
+  --color-con: var(--con);
+  --color-con-bg: var(--con-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+@layer base {
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  /* viewport-fit=cover: keep flow content clear of the notch in landscape */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+/* Touch: no grey flash or double-tap zoom on controls; pressed states are drawn per component. */
+a,
+button,
+select,
+label,
+summary,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+::selection {
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+input,
+textarea {
+  caret-color: var(--ink);
+}
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- board ---------- */
+.board-grid {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+}
+.zone {
+  background: color-mix(in oklab, var(--z) 15%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--z) 48%, transparent);
+}
+.zone-title {
+  color: color-mix(in oklab, var(--z) 72%, var(--ink));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.sheet-in {
+  animation: sheet-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Below md the sheet is a bottom sheet: it rises from the bottom edge instead. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 767px) {
+  .sheet-in {
+    animation: sheet-up 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+.scrim-in {
+  animation: scrim-in 240ms ease-out;
+}
+/* Meta lines (Byline): each part hangs its own dot in its left padding, and the row starts one dot-width left of
+   the line, clipped. The dot of whichever part begins a line falls in that clipped strip, so a wrap never strands
+   or leads with a dot. The padding (not an inline dot) keeps a part that wraps inside itself, a long author name,
+   flush with the line on its second line. */
+.byline {
+  overflow-x: clip;
+}
+.byline > span {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.85em;
+}
+.byline > span > span {
+  position: relative;
+  padding-left: 0.85em;
+}
+.byline > span > span::before {
+  content: "·";
+  content: "·" / "";
+  position: absolute;
+  left: 0;
+  width: 0.85em;
+  text-align: center;
+}
+/* Horizontal chip rails fade out at the trailing edge so a clipped chip reads as "more", not as broken.
+   In the components layer, not unlayered: unlayered CSS beats every utility, and desk screens turn the fade off
+   with roomy:[mask-image:none]. Left on, the mask clipped selected pills' rings and faded chips that wrap to a row end. */
+@layer components {
+  .rail-fade {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: translateY(-6px) scale(0.985);
+    opacity: 0;
+  }
+}
+.pop-in {
+  animation: pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}

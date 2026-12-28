@@ -15,20 +15,20 @@ npm install
 npm run sample
 ```
 
-This runs the real screens on 18 books. Open a book to read its reasons, compare two books, move things around on a board, or pick another personality type under the gear icon and watch the grades change. Changes last until you reload. Adding books and running judges need the full setup below, and the app says so where it matters.
+This runs the real screens on 18 books. Open a book to read its reasons, compare two books, move things around on a board, or pick other starting preferences (by personality type) under the gear icon and watch the grades change. Changes last until you reload. Adding books and running judges need the full setup below, and the app says so where it matters.
 
 `npm run build:sample` writes the same demo to `dist-sample` as static files.
 
 ## How a book gets its grade
 
-1. **Collect evidence.** The backend looks a book up in public catalogues and Wikipedia and stores what it finds as numbered sources.
-2. **Two AI judges describe the book.** Each gets the same packet: the evidence and a rubric of features such as warmth, ideas, threat and momentum. They score how much of each is in the book, from 0 to 4, and cite a source. They are told nothing about the reader, so a judge cannot bend its scores toward a type. They do not rate quality.
+1. **Collect evidence.** The backend looks a book up in public catalogs and Wikipedia and stores what it finds as numbered sources.
+2. **Two AI judges describe the book.** Each gets the same packet: the evidence and a rubric of features such as warmth, ideas, threat and momentum. They score how much of each is in the book, from 0 to 4, and cite a source. They are told nothing about the reader, so a judge cannot bend its scores toward a type. They do not rate quality. The app does not call the models itself. You run them by hand or with an agent over MCP.
 3. **The app checks and combines the answers.** A score without a valid source counts as unknown. So does one from memory, unless the judge knows the book well. The app takes the median and shows where the judges disagree. A book counts as scored once two judges have each scored at least half of the rubric.
 4. **The app computes the grade.** No model is involved here, so the same scores and profile always give the same grade.
 
 ### The formula
 
-A personality type picks a set of preference cards ([`shared/cards.ts`](shared/cards.ts)). Each card gives a few features a weight, with a one-line reason. You can overrule any weight.
+A personality type is only a starting point: it picks a set of preference cards ([`shared/cards.ts`](shared/cards.ts)). Each card gives a few features a weight, with a one-line reason. You can overrule any weight.
 
 ```
 grade = 50 + 100 × Σ (weight × (score − baseline) / 4) / Σ |weight|
@@ -99,7 +99,7 @@ node scripts/council.mjs submit <bookId> <judge-name> answer.json
 
 ### Score books with an agent
 
-The author runs the judges from [T3 Code](https://t3.codes) with the skill in [`.claude/skills/score-books`](.claude/skills/score-books/SKILL.md). The same tools are available to any MCP client at `<VITE_CONVEX_SITE_URL>/mcp` with the token as a bearer header. [`docs/development.md`](docs/development.md) covers the button in the app that starts this.
+I run the judges from [T3 Code](https://t3.codes) with the skill in [`.claude/skills/score-books`](.claude/skills/score-books/SKILL.md). Any MCP client can use the same tools at `<VITE_CONVEX_SITE_URL>/mcp`, with the token as a bearer header. They can also search the library, explain a grade and save a reading list. [`docs/development.md`](docs/development.md) covers the button in the app that starts this.
 
 ## Working on the code
 
@@ -119,6 +119,6 @@ npm run build:sample
 
 [`docs/development.md`](docs/development.md) explains how the app stays usable while the network is slow, how fiction and non-fiction are kept apart, and the remaining scripts.
 
-## Licence
+## License
 
 [MIT](LICENSE)

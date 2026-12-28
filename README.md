@@ -8,7 +8,7 @@ The screenshot shows sample data. The reader, the scores and the judges are inve
 
 ## Try it
 
-You need Node 24 or newer. No account, backend or model key.
+Open the [demo](https://shelfmate-kappa.vercel.app), or run it yourself. You need Node 24 or newer. No account, backend or model key.
 
 ```sh
 npm install

@@ -54,7 +54,7 @@ function Council() {
                   <CopyBlock text={cmd} />
                 </li>
                 <li>
-                  In T3 Code, open the <code className="rounded bg-surface-2 px-1.5 py-0.5 text-[13px]">shelf</code> project and say <span className="font-semibold text-ink">“score my shelf”</span>. The
+                  In T3 Code, open the <code className="rounded bg-surface-2 px-1.5 py-0.5 text-[13px]">shelfmate</code> project and say <span className="font-semibold text-ink">“score my shelf”</span>. The
                   project's <code className="rounded bg-surface-2 px-1.5 py-0.5 text-[13px]">score-books</code> skill fetches each packet, runs a Claude judge and a GPT judge, and submits both.
                 </li>
                 <li>A book counts as scored once two judges have each scored at least half of the rubric. Re-running a judge replaces its earlier answer.</li>

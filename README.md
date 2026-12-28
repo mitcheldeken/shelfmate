@@ -1,4 +1,4 @@
-# Shelf
+# Shelfmate
 
 A bookshelf for books you want to read, where every book gets a grade for how well it fits you and shows the reasons behind it.
 

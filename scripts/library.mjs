@@ -38,7 +38,7 @@ function render(lib) {
   let shelf;
   const named = (xs) => (xs.length ? xs.map((x) => `${x.name} (${x.books})`).join(" · ") : "none");
   const out = [
-    `# Shelf: ${c.books} books (${c.scored} scored, ${c.partial} partly judged, ${c.awaiting} awaiting the council)`,
+    `# Shelfmate: ${c.books} books (${c.scored} scored, ${c.partial} partly judged, ${c.awaiting} awaiting the council)`,
     `Profile: ${lib.profile ? `${lib.profile.label} ${JSON.stringify({ ...lib.profile, label: undefined })}` : "not set, so no book has a fit grade"}`,
     `Lists: ${named(lib.lists)}`,
     `Boards: ${named(lib.boards)}`,

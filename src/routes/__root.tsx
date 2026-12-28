@@ -100,9 +100,9 @@ function TopBar({ hideOnPhone }: { hideOnPhone: boolean }) {
     <header className={clsx("z-20 pt-[env(safe-area-inset-top)] roomy:sticky roomy:top-0 roomy:bg-bg/85 roomy:backdrop-blur-md", hideOnPhone && "compact:hidden")}>
       <div className="mx-auto flex h-14 max-w-[1680px] items-center gap-3 px-4 md:gap-6 md:px-8 roomy:h-[68px]">
         <Link to="/" className="flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em]">
-          <Mark /> <span>shelf</span>
+          <Mark /> <span>shelfmate</span>
         </Link>
-        {SAMPLE && <span title="Invented reader and scores. Changes last until you reload." className="rounded-full px-2.5 py-0.5 text-[12px] whitespace-nowrap text-ink-2 ring-1 ring-line-strong">Sample data</span>}
+        {SAMPLE && <span title="Invented reader and scores. Changes last until you reload." className="rounded-full px-2.5 py-0.5 text-[12px] whitespace-nowrap text-ink-2 ring-1 ring-line-strong">Sample<span className="max-[374px]:sr-only"> data</span></span>}
         <button
           onClick={open}
           className="mx-auto hidden h-10 max-w-[520px] min-w-0 flex-1 items-center gap-2.5 rounded-full bg-surface px-4 text-left text-[14px] text-muted shadow-card ring-1 ring-line transition-colors hover:text-ink-2 roomy:flex"

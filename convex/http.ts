@@ -118,9 +118,9 @@ async function handle(ctx: ActionCtx, msg: Rpc) {
       return ok({
         protocolVersion: (msg.params?.protocolVersion as string) ?? PROTOCOL,
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "shelf", version: "1.0.0" },
+        serverInfo: { name: "shelfmate", version: "1.0.0" },
         instructions:
-          "Shelf bookshelf. To score books: list_books → for each book get_judging_packet → run each judge model on (system,user) → submit_judgement per judge. A book is scored once two judges have each scored at least half of the rubric. To answer the owner's questions about their library: get_library (everything, with fit), explain_book for one book in depth, save_list when they want the answer kept as a list. Judges never get these three.",
+          "Shelfmate bookshelf. To score books: list_books → for each book get_judging_packet → run each judge model on (system,user) → submit_judgement per judge. A book is scored once two judges have each scored at least half of the rubric. To answer the owner's questions about their library: get_library (everything, with fit), explain_book for one book in depth, save_list when they want the answer kept as a list. Judges never get these three.",
       });
     case "ping":
       return ok({});
